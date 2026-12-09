@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Records</title>
+</head>
+<body>
+
+    <h2>Student Records</h2>
+
+    <!-- Add Student Form -->
+    <h3>Add Student</h3>
+    <form method="POST" action="{% url 'add' %}">
+        {% csrf_token %}
+        Name: <input type="text" name="name" required>
+        Email: <input type="email" name="email" required>
+        <button type="submit">Add Student</button>
+    </form>
+
+    <!-- Update Student Form (shows when Edit is clicked) -->
+    {% if edit_student %}
+    <h3>Update Student</h3>
+    <form method="POST" action="{% url 'update' edit_student.id %}">
+        {% csrf_token %}
+        Name: <input type="text" name="name" value="{{ edit_student.name }}" required>
+        Email: <input type="email" name="email" value="{{ edit_student.email }}" required>
+        <button type="submit">Update</button>
+        <a href="{% url 'home' %}">Cancel</a>
+    </form>
+    {% endif %}
+
+    <br>
+
+    <!-- View Student Records Table -->
+    <table border="1" cellpadding="8" cellspacing="0">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Actions</th>
+        </tr>
+        {% for student in students %}
+        <tr>
+            <td>{{ student.id }}</td>
+            <td>{{ student.name }}</td>
+            <td>{{ student.email }}</td>
+            <td>
+                <a href="/?edit={{ student.id }}">Edit</a> |
+                <form method="POST" action="{% url 'delete' student.id %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No student records found.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>
