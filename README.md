@@ -182,7 +182,6 @@ index.html
 ## OUTPUT
 Webpage:
 
-![alt text](image-4.png)
 
 ![alt text](image-3.png)
 
