@@ -188,7 +188,8 @@ Webpage:
 
 Server Page: 
 
-![alt text](image.png)
+<img width="1433" height="720" alt="Screenshot 2026-12-09 172154" src="https://github.com/user-attachments/assets/75b6db3a-f3d9-4c97-8846-94a27ecc0541" />
+
 
 
 ## RESULT
